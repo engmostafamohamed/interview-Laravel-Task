@@ -4,7 +4,6 @@ A Laravel 13 project that provides a JSON CRUD API and database-backed report pa
 
 ## Features
 
-- Product CRUD REST API
 - Transaction report page
 - Invoice items page
 - Top distributors page
@@ -32,22 +31,18 @@ The recommended setup is Docker because the included app image uses PHP 8.4. Run
 
 ## Database
 
-The project is configured to connect from Docker to Laragon MySQL:
+Configure your local database values in `.env`. Do not commit real credentials.
 
 ```env
 DB_CONNECTION=mysql
-DB_HOST=host.docker.internal
+DB_HOST=your-database-host
 DB_PORT=3306
-DB_DATABASE=nxm_assessment
-DB_USERNAME=root
-DB_PASSWORD=
+DB_DATABASE=your-database-name
+DB_USERNAME=your-database-user
+DB_PASSWORD=your-database-password
 ```
 
-Create the database in Laragon/MySQL before running migrations:
-
-```sql
-CREATE DATABASE nxm_assessment;
-```
+Create the configured database before running migrations.
 
 ## Installation
 
@@ -118,17 +113,6 @@ http://localhost:8080/invoice-items
 http://localhost:8080/distributors
 ```
 
-API endpoints:
-
-```text
-GET     http://localhost:8080/api/products
-POST    http://localhost:8080/api/products
-GET     http://localhost:8080/api/products/{id}
-PUT     http://localhost:8080/api/products/{id}
-PATCH   http://localhost:8080/api/products/{id}
-DELETE  http://localhost:8080/api/products/{id}
-```
-
 Health check:
 
 ```text
@@ -143,23 +127,6 @@ The report pages are separated but connected through database fields:
 - Transaction `View Items` links to `/transactions/{transactionReport}/items`
 - Invoice item `View Invoice` links back to transactions filtered by invoice
 - Distributor `View` links to transactions filtered by distributor name
-
-## Example API Request
-
-Create a product:
-
-```bash
-curl -X POST http://localhost:8080/api/products \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -d '{
-    "name": "Phone",
-    "description": "Android phone",
-    "price": 250,
-    "stock": 10,
-    "is_active": true
-  }'
-```
 
 ## Testing
 
@@ -286,7 +253,7 @@ jobs
 
 ## Notes
 
-- The app container connects to Laragon using `host.docker.internal`.
+- For Docker-to-host database access, use the host name supported by your local Docker setup.
 - Composer dependencies are mounted in the `laravel_vendor` Docker volume for faster page refreshes on Windows.
 - The Docker MySQL service is optional and placed behind the `docker-db` profile.
 - Session and cache storage are file-based to avoid requiring extra database tables in an existing Laragon database.
